@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="controller.MainController"
+            style="-fx-background-color: #F8F9FC;">
+
+    <top>
+        <HBox style="-fx-background-color: #2563EB; -fx-padding: 0 24;" minHeight="56" alignment="CENTER_LEFT">
+            <Label text="Academic Portal"
+                   style="-fx-text-fill: white; -fx-font-size: 18px; -fx-font-weight: bold;"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label text="IS211 / SIS211  •  Academic Course &amp; Certification Portal"
+                   style="-fx-text-fill: #BFDBFE; -fx-font-size: 12px;"/>
+        </HBox>
+    </top>
+
+    <left>
+        <VBox spacing="4"
+              style="-fx-background-color: white; -fx-border-color: #E5E7EB; -fx-border-width: 0 1 0 0;"
+              prefWidth="210">
+            <padding><Insets top="16" right="12" bottom="16" left="12"/></padding>
+
+            <Label text="OVERVIEW"
+                   style="-fx-text-fill: #6B7280; -fx-font-size: 10px; -fx-font-weight: bold;">
+                <padding><Insets top="12" right="0" bottom="4" left="6"/></padding>
+            </Label>
+            <Button fx:id="btnDashboard" text="Dashboard" maxWidth="Infinity" onAction="#showDashboard"
+                    style="-fx-background-color: transparent; -fx-background-radius: 7; -fx-text-fill: #111827; -fx-font-size: 13px; -fx-cursor: hand; -fx-alignment: CENTER_LEFT; -fx-padding: 9 14;"/>
+
+            <Label text="MANAGE"
+                   style="-fx-text-fill: #6B7280; -fx-font-size: 10px; -fx-font-weight: bold;">
+                <padding><Insets top="12" right="0" bottom="4" left="6"/></padding>
+            </Label>
+            <Button fx:id="btnStudents"    text="Students"      maxWidth="Infinity" onAction="#showStudents"    style="-fx-background-color: transparent; -fx-background-radius: 7; -fx-text-fill: #111827; -fx-font-size: 13px; -fx-cursor: hand; -fx-alignment: CENTER_LEFT; -fx-padding: 9 14;"/>
+            <Button fx:id="btnPrograms"    text="Programs"      maxWidth="Infinity" onAction="#showPrograms"    style="-fx-background-color: transparent; -fx-background-radius: 7; -fx-text-fill: #111827; -fx-font-size: 13px; -fx-cursor: hand; -fx-alignment: CENTER_LEFT; -fx-padding: 9 14;"/>
+            <Button fx:id="btnEnrollments" text="Enrollments"   maxWidth="Infinity" onAction="#showEnrollments" style="-fx-background-color: transparent; -fx-background-radius: 7; -fx-text-fill: #111827; -fx-font-size: 13px; -fx-cursor: hand; -fx-alignment: CENTER_LEFT; -fx-padding: 9 14;"/>
+            <Button fx:id="btnCredentials" text="Credentials"   maxWidth="Infinity" onAction="#showCredentials" style="-fx-background-color: transparent; -fx-background-radius: 7; -fx-text-fill: #111827; -fx-font-size: 13px; -fx-cursor: hand; -fx-alignment: CENTER_LEFT; -fx-padding: 9 14;"/>
+            <Button fx:id="btnInstructors" text="Instructors"   maxWidth="Infinity" onAction="#showInstructors" style="-fx-background-color: transparent; -fx-background-radius: 7; -fx-text-fill: #111827; -fx-font-size: 13px; -fx-cursor: hand; -fx-alignment: CENTER_LEFT; -fx-padding: 9 14;"/>
+            <Button fx:id="btnCategories"  text="Categories"    maxWidth="Infinity" onAction="#showCategories"  style="-fx-background-color: transparent; -fx-background-radius: 7; -fx-text-fill: #111827; -fx-font-size: 13px; -fx-cursor: hand; -fx-alignment: CENTER_LEFT; -fx-padding: 9 14;"/>
+            <Button fx:id="btnUnits"       text="Learning Units" maxWidth="Infinity" onAction="#showUnits"      style="-fx-background-color: transparent; -fx-background-radius: 7; -fx-text-fill: #111827; -fx-font-size: 13px; -fx-cursor: hand; -fx-alignment: CENTER_LEFT; -fx-padding: 9 14;"/>
+
+            <Label text="ANALYTICS"
+                   style="-fx-text-fill: #6B7280; -fx-font-size: 10px; -fx-font-weight: bold;">
+                <padding><Insets top="12" right="0" bottom="4" left="6"/></padding>
+            </Label>
+            <Button fx:id="btnInquiries" text="Inquiries" maxWidth="Infinity" onAction="#showInquiries"
+                    style="-fx-background-color: transparent; -fx-background-radius: 7; -fx-text-fill: #111827; -fx-font-size: 13px; -fx-cursor: hand; -fx-alignment: CENTER_LEFT; -fx-padding: 9 14;"/>
+        </VBox>
+    </left>
+
+    <center>
+        <StackPane fx:id="contentArea" style="-fx-background-color: #F8F9FC;">
+            <Label text="Loading..." style="-fx-text-fill: #6B7280;"/>
+        </StackPane>
+    </center>
+
+</BorderPane>

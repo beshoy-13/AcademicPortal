@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+
+<VBox xmlns="http://javafx.com/javafx/17"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="controller.EnrollmentsController"
+      style="-fx-background-color: #F8F9FC;" spacing="0">
+
+    <VBox style="-fx-padding: 24 28 12 28;">
+        <Label text="Enrollments" style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #111827;"/>
+        <Label text="Track student program sign-ups and progress" style="-fx-font-size: 12px; -fx-text-fill: #6B7280;"/>
+    </VBox>
+
+    <ScrollPane fitToWidth="true" style="-fx-background-color: transparent; -fx-border-color: transparent;" VBox.vgrow="ALWAYS">
+        <VBox spacing="18" style="-fx-padding: 0 28 28 28;">
+
+            <VBox style="-fx-background-color: white; -fx-background-radius: 10; -fx-border-color: #E5E7EB; -fx-border-radius: 10; -fx-padding: 18; -fx-effect: dropshadow(gaussian,rgba(0,0,0,0.05),8,0,0,2);" spacing="10">
+                <Label text="All Enrollments" style="-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #111827;"/>
+                <Separator/>
+                <TableView fx:id="tblEnrollments" prefHeight="250" style="-fx-background-color: white; -fx-border-color: #E5E7EB;">
+                    <columns>
+                        <TableColumn fx:id="colId"       text="ID"          prefWidth="60"/>
+                        <TableColumn fx:id="colStudent"  text="Student"     prefWidth="180"/>
+                        <TableColumn fx:id="colProgram"  text="Program"     prefWidth="200"/>
+                        <TableColumn fx:id="colDate"     text="Signup Date" prefWidth="120"/>
+                        <TableColumn fx:id="colUnits"    text="Units"       prefWidth="60"/>
+                        <TableColumn fx:id="colProgress" text="Progress %"  prefWidth="90"/>
+                    </columns>
+                    <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/></columnResizePolicy>
+                </TableView>
+            </VBox>
+
+            <HBox spacing="18">
+                <!-- Enroll Student -->
+                <VBox style="-fx-background-color: white; -fx-background-radius: 10; -fx-border-color: #E5E7EB; -fx-border-radius: 10; -fx-padding: 18; -fx-effect: dropshadow(gaussian,rgba(0,0,0,0.05),8,0,0,2);" spacing="10" HBox.hgrow="ALWAYS">
+                    <Label text="Enroll a Student" style="-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #111827;"/>
+                    <Separator/>
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <Label text="Student:" minWidth="110" style="-fx-font-size: 13px;"/>
+                        <ComboBox fx:id="cbStudent" maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+                    </HBox>
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <Label text="Program:" minWidth="110" style="-fx-font-size: 13px;"/>
+                        <ComboBox fx:id="cbProgram" maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+                    </HBox>
+                    <Button text="Enroll" onAction="#enroll"
+                            style="-fx-background-color: #2563EB; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 7; -fx-padding: 8 18; -fx-cursor: hand;"/>
+                    <Label fx:id="lblEnrollStatus" text="" style="-fx-font-size: 12px;"/>
+                </VBox>
+
+                <!-- Update Progress -->
+                <VBox style="-fx-background-color: white; -fx-background-radius: 10; -fx-border-color: #E5E7EB; -fx-border-radius: 10; -fx-padding: 18; -fx-effect: dropshadow(gaussian,rgba(0,0,0,0.05),8,0,0,2);" spacing="10" HBox.hgrow="ALWAYS">
+                    <Label text="Update Progress" style="-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #111827;"/>
+                    <Separator/>
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <Label text="Enrollment:" minWidth="110" style="-fx-font-size: 13px;"/>
+                        <ComboBox fx:id="cbEnrollment" maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+                    </HBox>
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <Label text="Units Done:" minWidth="110" style="-fx-font-size: 13px;"/>
+                        <TextField fx:id="tfUnits" promptText="Units completed" HBox.hgrow="ALWAYS"/>
+                    </HBox>
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <Label text="Progress %:" minWidth="110" style="-fx-font-size: 13px;"/>
+                        <TextField fx:id="tfPct" promptText="0 – 100" HBox.hgrow="ALWAYS"/>
+                    </HBox>
+                    <Button text="Update Progress" onAction="#updateProgress"
+                            style="-fx-background-color: transparent; -fx-text-fill: #2563EB; -fx-border-color: #2563EB; -fx-border-radius: 7; -fx-background-radius: 7; -fx-padding: 8 18; -fx-cursor: hand;"/>
+                    <Label fx:id="lblUpdateStatus" text="" style="-fx-font-size: 12px;"/>
+                </VBox>
+
+                <!-- Delete Enrollment -->
+                <VBox style="-fx-background-color: white; -fx-background-radius: 10; -fx-border-color: #E5E7EB; -fx-border-radius: 10; -fx-padding: 18; -fx-effect: dropshadow(gaussian,rgba(0,0,0,0.05),8,0,0,2);" spacing="10" HBox.hgrow="ALWAYS">
+                    <Label text="Remove Enrollment" style="-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #111827;"/>
+                    <Separator/>
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <Label text="Enrollment:" minWidth="110" style="-fx-font-size: 13px;"/>
+                        <ComboBox fx:id="cbDelete" maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+                    </HBox>
+                    <Button text="Delete" onAction="#deleteEnrollment"
+                            style="-fx-background-color: #EF4444; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 7; -fx-padding: 8 18; -fx-cursor: hand;"/>
+                    <Label fx:id="lblDeleteStatus" text="" style="-fx-font-size: 12px;"/>
+                </VBox>
+            </HBox>
+
+        </VBox>
+    </ScrollPane>
+</VBox>
