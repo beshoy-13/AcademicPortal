@@ -391,17 +391,13 @@ From inside Scene Builder: **File → Open** → navigate to `resources/fxml/` �
 
 ## Team
 
-**Section:** *(your section number)*
-**Lab TA:** *(your TA name)*
 **Program:** General
 
 | Name | ID |
 |------|----|
-| *(Member 1)* | *(ID)* |
-| *(Member 2)* | *(ID)* |
-| *(Member 3)* | *(ID)* |
-| *(Member 4)* | *(ID)* |
-| *(Member 5)* | *(ID)* |
+| *Beshoy Fomail* | *20240124* |
+| *Mohamed Tamer* | *20240485* |
+
 
 ---
 
